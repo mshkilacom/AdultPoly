@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { motion } from 'motion/react';
 import { sound } from '../utils/sound';
 
 const DiceFace = ({ value }: { value: number }) => {
@@ -57,22 +58,17 @@ interface DiceOverlayProps {
 const DiceOverlay: React.FC<DiceOverlayProps> = ({ finalValues, playerName, onComplete }) => {
   const [currentValues, setCurrentValues] = useState<[number, number]>([1, 1]);
   const [isRolling, setIsRolling] = useState(true);
-  const [rotation, setRotation] = useState([0, 0]);
 
   useEffect(() => {
     let rollInterval: NodeJS.Timeout;
     
     if (isRolling) {
-      // Rapidly change dice faces and rotation to simulate tumbling
+      // Rapidly change dice faces to simulate tumbling
       rollInterval = setInterval(() => {
         sound.playBlip();
         setCurrentValues([
           Math.floor(Math.random() * 6) + 1,
           Math.floor(Math.random() * 6) + 1,
-        ]);
-        setRotation([
-          Math.floor(Math.random() * 360),
-          Math.floor(Math.random() * 360),
         ]);
       }, 100);
 
@@ -81,7 +77,6 @@ const DiceOverlay: React.FC<DiceOverlayProps> = ({ finalValues, playerName, onCo
         clearInterval(rollInterval);
         sound.playRollComplete();
         setCurrentValues(finalValues);
-        setRotation([0, 0]); // Reset rotation so they land straight
         setIsRolling(false);
         
         // Wait 2 seconds to show final result before dismissing
@@ -95,24 +90,69 @@ const DiceOverlay: React.FC<DiceOverlayProps> = ({ finalValues, playerName, onCo
   }, [finalValues, isRolling, onComplete]);
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm transition-opacity duration-300">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm transition-opacity duration-300" style={{ perspective: '1000px' }}>
       <div className="flex flex-col items-center gap-12">
         <h2 className="text-4xl md:text-6xl font-black text-white drop-shadow-2xl text-center tracking-tight">
           {isRolling ? `${playerName} is rolling...` : `${playerName} rolled a ${finalValues[0] + finalValues[1]}!`}
         </h2>
         <div className="flex gap-8 md:gap-16">
-          <div 
-            className={`transition-all duration-100 ${isRolling ? 'scale-110' : 'scale-100'}`}
-            style={{ transform: isRolling ? `rotate(${rotation[0]}deg)` : 'rotate(0deg)' }}
+          <motion.div 
+            animate={isRolling ? {
+              rotateX: [0, 360, 720],
+              rotateY: [0, 360, 720],
+              rotateZ: [0, 180, 360],
+              y: [0, -120, 0],
+              scale: [1, 1.2, 1],
+            } : {
+              rotateX: [-45, 20, -10, 5, 0],
+              rotateY: [45, -20, 10, -5, 0],
+              rotateZ: [-20, 10, -5, 2, 0],
+              y: [-80, 0, -30, 0, -10, 0],
+              scale: [1.1, 1, 1.05, 1, 1.02, 1],
+              boxShadow: ["0 0 0px rgba(255,255,255,0)", "0 0 60px rgba(255,255,255,0.8)", "0 0 20px rgba(255,255,255,0.4)"]
+            }}
+            transition={isRolling ? {
+              duration: 0.6,
+              repeat: Infinity,
+              ease: "linear"
+            } : {
+              duration: 0.8,
+              times: [0, 0.3, 0.5, 0.7, 0.85, 1],
+              ease: "easeOut"
+            }}
+            style={{ transformStyle: 'preserve-3d', borderRadius: '1rem' }}
           >
              <DiceFace value={currentValues[0]} />
-          </div>
-          <div 
-            className={`transition-all duration-100 ${isRolling ? 'scale-110' : 'scale-100'}`}
-            style={{ transform: isRolling ? `rotate(${rotation[1]}deg)` : 'rotate(0deg)' }}
+          </motion.div>
+          
+          <motion.div 
+            animate={isRolling ? {
+              rotateX: [720, 360, 0],
+              rotateY: [0, 360, 720],
+              rotateZ: [360, 180, 0],
+              y: [0, -140, 0],
+              scale: [1, 1.25, 1],
+            } : {
+              rotateX: [45, -25, 12, -6, 0],
+              rotateY: [-45, 25, -12, 6, 0],
+              rotateZ: [25, -12, 6, -3, 0],
+              y: [-100, 0, -40, 0, -15, 0],
+              scale: [1.15, 1, 1.08, 1, 1.03, 1],
+              boxShadow: ["0 0 0px rgba(255,255,255,0)", "0 0 60px rgba(255,255,255,0.8)", "0 0 20px rgba(255,255,255,0.4)"]
+            }}
+            transition={isRolling ? {
+              duration: 0.7,
+              repeat: Infinity,
+              ease: "linear"
+            } : {
+              duration: 0.9,
+              times: [0, 0.3, 0.5, 0.7, 0.85, 1],
+              ease: "easeOut"
+            }}
+            style={{ transformStyle: 'preserve-3d', borderRadius: '1rem' }}
           >
              <DiceFace value={currentValues[1]} />
-          </div>
+          </motion.div>
         </div>
       </div>
     </div>

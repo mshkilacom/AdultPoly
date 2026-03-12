@@ -22,7 +22,8 @@ db.exec(`
     score INTEGER DEFAULT 1500,
     position INTEGER DEFAULT 0,
     color TEXT DEFAULT '#ffffff',
-    avatar TEXT
+    avatar TEXT,
+    in_jail INTEGER DEFAULT 0
   );
 
   CREATE TABLE IF NOT EXISTS game_state (
@@ -39,8 +40,22 @@ db.exec(`
     FOREIGN KEY(owner_id) REFERENCES players(id) ON DELETE CASCADE
   );
 
+  CREATE TABLE IF NOT EXISTS save_slots (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL,
+    data TEXT NOT NULL,
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+  );
+
   -- Insert default game state if it doesn't exist
   INSERT OR IGNORE INTO game_state (id, status) VALUES (1, 'waiting');
 `);
+
+// Add in_jail column if it doesn't exist (for existing DBs)
+try {
+  db.exec("ALTER TABLE players ADD COLUMN in_jail INTEGER DEFAULT 0;");
+} catch (e) {
+  // Column likely already exists
+}
 
 export default db;

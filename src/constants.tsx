@@ -57,18 +57,24 @@ export const spaces: BoardSpace[] = [
 
 export interface GameCard {
   text: string;
-  action: 'money' | 'move';
+  action: 'money' | 'move' | 'sensual';
   amount?: number;
   position?: number;
 }
 
 export const chanceCards: GameCard[] = [
-  { text: "Caught sneaking out! Pay $50 fine.", action: 'money', amount: -50 },
-  { text: "Advance to GO. Collect $200 for a great night.", action: 'move', position: 0 },
-  { text: "Won a sexy costume contest. Collect $100.", action: 'money', amount: 100 },
-  { text: "Buy some new toys. Pay $150.", action: 'money', amount: -150 },
-  { text: "Your secret admirer sent you $50.", action: 'money', amount: 50 },
-  { text: "Pay club entry fee of $15.", action: 'money', amount: -15 },
+  { text: "Blindfolded Touches: One partner is blindfolded while the other uses different textures (feathers, ice, silk) on their skin.", action: 'sensual' },
+  { text: "Oil Massage: Using warm, scented oils to massage specific, sensitive, or non-traditional body areas.", action: 'sensual' },
+  { text: "Blind Taste Test: Feeding the partner foods or liquids while blindfolded to heighten taste and scent.", action: 'sensual' },
+  { text: "Whispered Desires: Whispering a fantasy or a specific, slow instruction directly into the partner’s ear.", action: 'sensual' },
+  { text: "Striptease/Strip Game: Performing a slow dance or stripping to music, or turning a standard game (like cards) into a strip game.", action: 'sensual' },
+  { text: "Body Canvas: Using edible paint, chocolate, or lotion to draw or write on the partner's body.", action: 'sensual' },
+  { text: "Slow-Motion Undressing: One partner undresses the other as slowly as possible, focusing on the suspense.", action: 'sensual' },
+  { text: "Surprise Kisses: Kissing in unexpected, non-erogenous zones (e.g., behind the knee, nape of the neck).", action: 'sensual' },
+  { text: "Role-Playing: Dressing up or acting as characters to create a new, exciting scenario.", action: 'sensual' },
+  { text: "Playful Restraint: Using scarves or ties to bind wrists or ankles gently to the bedframe.", action: 'sensual' },
+  { text: "The Tease: Allowing touch but stopping just before climax, forcing the partner to ask for more.", action: 'sensual' },
+  { text: "Sensual Grooming: Brushing the partner's hair, shaving their skin, or applying lotion in a slow, focused manner.", action: 'sensual' },
 ];
 
 export const communityChestCards: GameCard[] = [

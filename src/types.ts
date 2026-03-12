@@ -5,6 +5,7 @@ export interface Player {
   position: number;
   color: string;
   avatar: string | null;
+  in_jail: number;
 }
 
 export interface GameState {

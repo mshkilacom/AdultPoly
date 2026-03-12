@@ -1,12 +1,14 @@
 import React from 'react';
 import { Player } from '../types';
 import { BoardSpace } from '../constants';
+import { motion } from 'motion/react';
 
 interface PropertyModalProps {
   space: BoardSpace;
   player: Player;
   owner?: Player;
   onBuy: () => void;
+  onDrawCard: () => void;
   onClose: () => void;
 }
 
@@ -15,6 +17,7 @@ const PropertyModal: React.FC<PropertyModalProps> = ({
   player,
   owner,
   onBuy,
+  onDrawCard,
   onClose
 }) => {
   const isOwned = !!owner;
@@ -22,8 +25,18 @@ const PropertyModal: React.FC<PropertyModalProps> = ({
   const rent = space.price ? Math.floor(space.price * 0.2) : 0;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4">
-      <div className="bg-white rounded-2xl shadow-2xl overflow-hidden max-w-sm w-full border-4 border-zinc-900 animate-in zoom-in duration-200">
+    <motion.div 
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4"
+    >
+      <motion.div 
+        initial={{ scale: 0.9, y: 20, opacity: 0 }}
+        animate={{ scale: 1, y: 0, opacity: 1 }}
+        transition={{ type: "spring", damping: 25, stiffness: 300 }}
+        className="bg-white rounded-2xl shadow-2xl overflow-hidden max-w-sm w-full border-4 border-zinc-900"
+      >
         
         {/* Card Header */}
         <div className={`p-6 text-center border-b-4 border-zinc-900 ${space.color || 'bg-zinc-200'}`}>
@@ -64,6 +77,9 @@ const PropertyModal: React.FC<PropertyModalProps> = ({
                   <p className="text-md font-semibold text-zinc-700">
                     You paid ${rent} rent.
                   </p>
+                  <p className="text-sm font-bold text-purple-600 mt-2 uppercase tracking-wide">
+                    Or draw a card to do something sexual!
+                  </p>
                 </div>
               )
             ) : (
@@ -91,6 +107,15 @@ const PropertyModal: React.FC<PropertyModalProps> = ({
             </button>
           )}
 
+          {isOwned && !isOwner && (
+            <button
+              onClick={onDrawCard}
+              className="w-full py-3 bg-purple-600 hover:bg-purple-500 text-white font-black text-xl rounded-xl shadow-md transition-colors flex items-center justify-center gap-2"
+            >
+              Draw a Card 🃏
+            </button>
+          )}
+
           {(!space.price || isOwner || isOwned || (!isOwned && player.score < space.price)) && (
             <button
               onClick={onClose}
@@ -110,8 +135,8 @@ const PropertyModal: React.FC<PropertyModalProps> = ({
           )}
         </div>
 
-      </div>
-    </div>
+      </motion.div>
+    </motion.div>
   );
 };
 
